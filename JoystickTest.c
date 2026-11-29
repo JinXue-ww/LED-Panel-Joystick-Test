@@ -59,7 +59,7 @@ int main(void) {
 
 
     //Joystick 2
-    /*
+    
     uint8_t channelArray[] = {6};  //Define a channel that we want to look at
     adc_set_regular_sequence(ADC1, 1, channelArray);  //Set up the channel
     adc_start_conversion_regular(ADC1);  //Start converting the analogue signal
@@ -76,31 +76,52 @@ int main(void) {
     while(!(adc_eoc(ADC1)));  //Wait until the register is ready to read data
 
     uint32_t valueB2 = adc_read_regular(ADC1);  //Read the value from the register and channel
-    */
+    
 
 
-
-    //Button
-    unsigned int buttonInput = gpio_get(GPIOA, GPIO4);  //GPIO Port Name, GPIO Pin Number
-
+    //Slap a breakpoint somewhere above or here to figure out what the min max values are for the joysticks
 
     //As I didn't have the joysticks to see, i'll say that minimum value = 0, and max value = 32767
     //This is just for logic and subsitute the correct values later
-    const uint32_t minJoystickValue = 0;
-    const uint32_t maxJoystickValue = 32767;
+    const uint32_t min_JoystickValue = 0;
+    const uint32_t max_JoystickValue = 32767;
 
-    if (valueA1 = minJoystickValue || valueA1 = maxJoystickValue) {
-        gpio_set(GPIOA, GPIO6);     //Sets A6
+    Boolean isJoystickA = true;
+    if (gpio_get(GPIOA, GPIO4)) {isJoystickA = !isJoystickA; gpio_clear(GPIOB, GPIO6); gpio_clear(GPIOB, GPIO7);}
+
+    if (isJoystickA) {
+        gpio_set(GPIOA, GPIO8);     //A8 LED on for joystick A
+
+        if (valueA1 = min_JoystickValue || valueA1 = max_JoystickValue) {
+            gpio_set(GPIOA, GPIO6);     //Sets A6
+        }
+        else {
+            gpio_clear(GPIOA, GPIO6);
+        }
+        if (valueA2 = min_JoystickValue || valueA2 = max_JoystickValue) {
+            gpio_set(GPIOA, GPIO7);     //Sets A7
+        }
+        else {
+            gpio_clear(GPIOA, GPIO7);
+        }
     }
-    else {
-        gpio_clear(GPIOA, GPIO6)
+    if (isJoystickA == false) {
+        gpio_clear(GPIOB, GPIO8);   //A8 LED off for joystick B
+
+        if (valueB1 = min_JoystickValue || valueB1 = max_JoystickValue) {
+            gpio_set(GPIOB, GPIO6);     //Sets B6
+        }
+        else {
+            gpio_clear(GPIOB, GPIO6);
+        }
+        if (valueB2 = min_JoystickValue || valueB2 = max_JoystickValue) {
+            gpio_set(GPIOB, GPIO7);     //Sets B7
+        }
+        else {
+            gpio_clear(GPIOB, GPIO7);
+        }
     }
-    if (valueA2 = minJoystickValue || valueA2 = maxJoystickValue) {
-        gpio_set(GPIOA, GPIO7);     //Sets A7
-    }
-    else {
-        gpio_clear(GPIOA, GPIO7)
-    }
+    
 }
 
 
